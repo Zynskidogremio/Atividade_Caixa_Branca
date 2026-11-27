@@ -1,0 +1,48 @@
+// CFG de processar(double[], String, boolean, int) - código ORIGINAL
+// N = 15, E = 21 (18 normais + 3 excepcionais), P = 1  =>  V(G) = E - N + 2P = 8
+// Posições fixas (renderizar com: neato -Tpng cfg_processar.dot) para obter desenho PLANAR (sem cruzamentos).
+digraph cfg_processar {
+  labelloc=t; fontsize=18; fontname="Helvetica-Bold";
+  label="CFG - processar()   N=15  E=21  P=1  V(G)=8";
+  splines=true; overlap=false;
+  node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef3ff", color="#3b5bdb", fixedsize=false];
+  edge [fontname="Helvetica", fontsize=11, color="#333333"];
+
+  n1 [label="1  (ENTRADA)\nsubtotal = 0\nL26", pos="5.25,12.00!", fillcolor="#e6fcf5", color="#0b7285"];
+  n2 [label="2\nint i = 0\nL28", pos="5.25,11.00!"];
+  n3 [label="3\ni < precos.length\nL28", pos="5.25,10.00!", shape=diamond, style=filled, fillcolor="#fff3bf", color="#e67700"];
+  n4 [label="4\nprecos[i] >= 0\nL29", pos="1.75,9.00!", shape=diamond, style=filled, fillcolor="#fff3bf", color="#e67700"];
+  n5 [label="5\nsubtotal += precos[i]\nL30", pos="0.00,8.00!"];
+  n6 [label="6\ni++\nL28", pos="1.75,7.00!"];
+  n7 [label="7\nvip\nL33", pos="5.60,8.60!", shape=diamond, style=filled, fillcolor="#fff3bf", color="#e67700"];
+  n8 [label="8\nsubtotal > 100\nL33", pos="8.40,7.70!", shape=diamond, style=filled, fillcolor="#fff3bf", color="#e67700"];
+  n9 [label="9\nsubtotal = subtotal * 0.90\nL34", pos="10.50,6.60!"];
+  n10 [label="10\ntotal = subtotal +\ncalcularAcrescimo(...)\nL36", pos="6.30,5.60!"];
+  n11 [label="11\ntotal >= 0\nL37", pos="6.30,4.40!", shape=diamond, style=filled, fillcolor="#fff3bf", color="#e67700"];
+  n12 [label="12\nultimoTotal = total;\naprovado = true\nL38-39", pos="4.55,3.30!"];
+  n13 [label="13\ncatch (RuntimeException e)\n{ /* vazio */ }\nL41-43", pos="15.05,5.60!", fillcolor="#ffe8cc", color="#d9480f"];
+  n14 [label="14\nreturn aprovado\nL44", pos="8.05,2.40!"];
+  n15 [label="15\nSAÍDA", pos="8.05,1.30!", shape=doublecircle, fillcolor="#ffe3e3", color="#c92a2a"];
+  n1 -> n2;
+  n2 -> n3;
+  n3 -> n4 [label=" V"];
+  n3 -> n7 [label=" F"];
+  n4 -> n5 [label=" V"];
+  n4 -> n6 [label=" F"];
+  n5 -> n6;
+  n6 -> n3 [label=" volta"];
+  n7 -> n8 [label=" V"];
+  n7 -> n10 [label=" F"];
+  n8 -> n9 [label=" V"];
+  n8 -> n10 [label=" F"];
+  n9 -> n10;
+  n10 -> n11;
+  n11 -> n12 [label=" V"];
+  n11 -> n14 [label=" F"];
+  n12 -> n14;
+  n13 -> n14;
+  n14 -> n15;
+  // arestas excepcionais (tracejadas, vermelhas)
+  n3 -> n13 [style=dashed, color="#c92a2a", fontcolor="#c92a2a", label="NPE (precos == null)"];
+  n10 -> n13 [style=dashed, color="#c92a2a", fontcolor="#c92a2a", label="NPE de calcularAcrescimo\n(pagamento == null)"];
+}

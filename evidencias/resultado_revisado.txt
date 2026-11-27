@@ -1,0 +1,32 @@
+# Data: 2026-11-27 19:13:27   JDK: javac 21.0.13.1
+# Alvo: revisado/ProcessadorPedidos.java
+# Comando: javac -encoding UTF-8 -cp <junit:hamcrest> -d build/revisado <fontes>
+# Comando: java -cp build/revisado:<junit:hamcrest> RelatorioRunner RevisadoTest FalhasLegadoTest 
+PASSOU | RevisadoTest.rv01_pix
+PASSOU | RevisadoTest.rv02_creditoParcelado
+PASSOU | RevisadoTest.rv03_creditoAVista
+PASSOU | RevisadoTest.rv04_creditoLimiteDuasParcelas
+PASSOU | RevisadoTest.rv05_precosValidos
+PASSOU | RevisadoTest.rv06_vipNoLimite_semDesconto
+PASSOU | RevisadoTest.rv07_vipAcimaDoLimite_comDesconto
+PASSOU | RevisadoTest.rv08_creditoParceladoComVip
+PASSOU | RevisadoTest.rv10_formaPagamentoNormalizada
+PASSOU | RevisadoTest.rv11_pixIgnoraParcelas
+PASSOU | RevisadoTest.rv12_pedidoInvalido_preservaEstado
+PASSOU | RevisadoTest.rv13_doisPedidosValidos
+PASSOU | RevisadoTest.rv14_totalNaoPositivo_viaDuble
+PASSOU | RevisadoTest.rv15_falhaInesperadaPropaga
+PASSOU | RevisadoTest.rv16_mensagemDeErroDescritiva
+PASSOU | FalhasLegadoTest.fl01_pagamentoNulo_naoPodeHerdarAprovacaoAnterior
+PASSOU | FalhasLegadoTest.fl02_precosNulo_deveSerRejeitado
+PASSOU | FalhasLegadoTest.fl03_precoNegativo_deveSerRejeitado
+PASSOU | FalhasLegadoTest.fl04_precoNaN_deveSerRejeitado
+PASSOU | FalhasLegadoTest.fl05_pedidoVazio_deveSerRejeitado
+PASSOU | FalhasLegadoTest.fl06_somaInfinita_deveSerRejeitada
+PASSOU | FalhasLegadoTest.fl07_pedidoValorZero_naoAprovado
+PASSOU | FalhasLegadoTest.fl08_creditoEmMinusculas_deveCobrarAcrescimo
+PASSOU | FalhasLegadoTest.fl09_formaDesconhecida_deveSerRejeitada
+PASSOU | FalhasLegadoTest.fl10_parcelasInvalidas_deveSerRejeitada
+PASSOU | FalhasLegadoTest.fl11_pagamentoNuloNoCalculo_deveSerArgumentoInvalido
+PASSOU | FalhasLegadoTest.fl12_subtotalInvalido_deveSerRejeitado
+TOTAL: 27 | PASSARAM: 27 | FALHARAM: 0

@@ -1,0 +1,37 @@
+# Data: 2026-11-27 19:13:26   JDK: javac 21.0.13.1
+# Alvo: original/ProcessadorPedidos.java
+# Comando: javac -encoding UTF-8 -cp <junit:hamcrest> -d build/original <fontes>
+# Comando: java -cp build/original:<junit:hamcrest> RelatorioRunner OriginalCaminhosBasicosTest FalhasLegadoTest 
+PASSOU | OriginalCaminhosBasicosTest.ct01_pix
+PASSOU | OriginalCaminhosBasicosTest.ct02_creditoParcelado
+PASSOU | OriginalCaminhosBasicosTest.ct03_creditoAVista
+PASSOU | OriginalCaminhosBasicosTest.ct04_formaDesconhecida
+PASSOU | OriginalCaminhosBasicosTest.ct05_creditoLimiteDuasParcelas
+PASSOU | OriginalCaminhosBasicosTest.ct06_pagamentoNulo_lancaNPE
+PASSOU | OriginalCaminhosBasicosTest.ct10_pedidoVazio_aprovadoComTotalZero
+PASSOU | OriginalCaminhosBasicosTest.ct11_precosValidos
+PASSOU | OriginalCaminhosBasicosTest.ct12_precoNegativoIgnorado
+PASSOU | OriginalCaminhosBasicosTest.ct13_vipNoLimite_semDesconto
+PASSOU | OriginalCaminhosBasicosTest.ct14_vipAcimaDoLimite_comDesconto
+PASSOU | OriginalCaminhosBasicosTest.ct15_totalNegativo_viaDuble
+PASSOU | OriginalCaminhosBasicosTest.ct16_precosNulo_excecaoEngolida
+PASSOU | OriginalCaminhosBasicosTest.ct17_pagamentoNulo_excecaoDoCalleeEngolidaPeloCaller
+PASSOU | OriginalCaminhosBasicosTest.ct18_creditoParceladoComVip
+PASSOU | OriginalCaminhosBasicosTest.ct19_creditoAVista
+PASSOU | OriginalCaminhosBasicosTest.ct20_formaDesconhecida
+PASSOU | OriginalCaminhosBasicosTest.ct21_vipLogoAcimaDoLimite
+PASSOU | OriginalCaminhosBasicosTest.ct22_somenteNegativos_totalNuncaNegativo
+PASSOU | OriginalCaminhosBasicosTest.ct23_falhaInesperadaNoCallee_engolida
+FALHOU | FalhasLegadoTest.fl01_pagamentoNulo_naoPodeHerdarAprovacaoAnterior | AssertionError: expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown
+FALHOU | FalhasLegadoTest.fl02_precosNulo_deveSerRejeitado | AssertionError: expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown
+FALHOU | FalhasLegadoTest.fl03_precoNegativo_deveSerRejeitado | AssertionError: expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown
+FALHOU | FalhasLegadoTest.fl04_precoNaN_deveSerRejeitado | AssertionError: expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown
+FALHOU | FalhasLegadoTest.fl05_pedidoVazio_deveSerRejeitado | AssertionError: expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown
+FALHOU | FalhasLegadoTest.fl06_somaInfinita_deveSerRejeitada | AssertionError: expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown
+FALHOU | FalhasLegadoTest.fl07_pedidoValorZero_naoAprovado | AssertionError: pedido de valor zero foi aprovado
+FALHOU | FalhasLegadoTest.fl08_creditoEmMinusculas_deveCobrarAcrescimo | AssertionError: expected:<8.0> but was:<0.0>
+FALHOU | FalhasLegadoTest.fl09_formaDesconhecida_deveSerRejeitada | AssertionError: expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown
+FALHOU | FalhasLegadoTest.fl10_parcelasInvalidas_deveSerRejeitada | AssertionError: expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown
+FALHOU | FalhasLegadoTest.fl11_pagamentoNuloNoCalculo_deveSerArgumentoInvalido | AssertionError: unexpected exception type thrown; expected:<java.lang.IllegalArgumentException> but was:<java.lang.NullPointerException>
+FALHOU | FalhasLegadoTest.fl12_subtotalInvalido_deveSerRejeitado | AssertionError: expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown
+TOTAL: 32 | PASSARAM: 20 | FALHARAM: 12
