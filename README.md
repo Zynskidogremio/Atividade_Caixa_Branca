@@ -40,9 +40,7 @@ atividade-caixa-branca/
 │   ├── comum/FalhasLegadoTest.java      # roda nas duas versões
 │   ├── revisado/RevisadoTest.java
 │   ├── RelatorioRunner.java
-│   ├── executar.sh
-│   └── lib/ (junit-4.13.2.jar, hamcrest-core-1.3.jar)
-├── diagramas/                           # .dot (fonte), .png e .svg dos dois grafos
+├── diagramas/                           # .dot (fonte), .png e dos dois grafos
 ├── evidencias/                          # saídas reais da execução dos testes
 ├── PLANO_DE_TESTE.xlsx                  # somente a aba CAIXA BRANCA (ESTÁTICO) preenchida
 └── README.md
